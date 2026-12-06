@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telemetry-wheel"
+version = "0.1.0"
+description = "Windows Desktop Companion for TelemetryWheel F1 25 Mobile Steering Wheel"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.8",
+    "pydantic>=2.9",
+    "qrcode[pil]>=8.0",
+]
+
+[project.optional-dependencies]
+vigem = [
+    "vgamepad>=0.1.0",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+telemetry-wheel = "telemetry_wheel.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]

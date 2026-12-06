@@ -1,0 +1,28 @@
+# Python
+desktop/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local desktop user config
+desktop/config.local.json
+*.local.json
+
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+*.keystore
+*.jks
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
